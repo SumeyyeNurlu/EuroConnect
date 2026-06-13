@@ -1,4 +1,15 @@
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+
+
 spring:
+  messages:
+    basename: messages
+    encoding: UTF-8
+    
+  
   application:
     name: core-banking-service
   

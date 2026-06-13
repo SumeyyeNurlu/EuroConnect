@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class CoreBankingServiceApplication {
 
 	public static void main(String[] args) {
+		java.util.Locale.setDefault(java.util.Locale.ENGLISH);
 		SpringApplication.run(CoreBankingServiceApplication.class, args);
 	}
 
