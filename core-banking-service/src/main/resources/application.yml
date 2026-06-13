@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: core-banking-service
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/euro_connect_db
+    username: euro_user
+    password: euro_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
