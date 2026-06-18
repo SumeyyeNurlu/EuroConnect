@@ -17,7 +17,7 @@ The infrastructure of the core payment engine is established. The platform curre
 ### Completed Features
 * **Database Schema Design:** Implemented fully normalized database tables for `users`, `accounts`, and `transactions`.
 * **Immutable Ledger Principle:** The `transactions` table is designed to be immutable (No `UPDATE` or `DELETE` operations allowed, ensuring strict financial auditing).
-* **Uluslararası Data Seeding:** Automated data initializer that seeds international test profiles (German `DE` IBAN with `EUR` currency and Turkish `TR` IBAN with `TRY` currency) upon system startup.
+* **International Data Seeding:** Automated data initializer that seeds international test profiles (German `DE` IBAN with `EUR` currency and Turkish `TR` IBAN with `TRY` currency) upon system startup.
 
 ---
 
