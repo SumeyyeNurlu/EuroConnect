@@ -1,5 +1,6 @@
 package com.euroconnect.core_banking_service.service;
 
+import com.euroconnect.core_banking_service.dto.TransactionResponseDto;
 import com.euroconnect.core_banking_service.entity.Account;
 import com.euroconnect.core_banking_service.entity.Transaction;
 import com.euroconnect.core_banking_service.repository.AccountRepository;
@@ -21,7 +22,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     @Transactional // Ensures ACID principles (Rollback database if any error occurs)
-    public Transaction executeTransfer(String senderIban, String receiverIban, BigDecimal amount) {
+    public TransactionResponseDto executeTransfer(String senderIban, String receiverIban, BigDecimal amount) {
         
         // 1. Validation: Amount must be greater than zero
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
@@ -58,8 +59,7 @@ public class PaymentServiceImpl implements PaymentService {
 
 
 
-
-        // 7. Ledger: Record the transaction history
+// 7. Ledger: Record the transaction history
         Transaction transaction = Transaction.builder()
                 .senderAccount(senderAccount)
                 .receiverAccount(receiverAccount)
@@ -68,6 +68,17 @@ public class PaymentServiceImpl implements PaymentService {
                 .timestamp(LocalDateTime.now())
                 .build();
 
-        return transactionRepository.save(transaction);
+        // ÖNCE veritabanına ham işlemi kaydediyoruz
+        Transaction savedTransaction = transactionRepository.save(transaction);
+
+        // SONRA dış dünyaya döneceğimiz pırıl pırıl makbuzu (DTO) hazırlayıp dönüyoruz
+        return TransactionResponseDto.builder()
+                .id(savedTransaction.getId())
+                .senderIban(savedTransaction.getSenderAccount().getIban())
+                .receiverIban(savedTransaction.getReceiverAccount().getIban())
+                .amount(savedTransaction.getAmount())
+                .timestamp(savedTransaction.getTimestamp())
+                .status("SUCCESS")
+                .build();
     }
 }
