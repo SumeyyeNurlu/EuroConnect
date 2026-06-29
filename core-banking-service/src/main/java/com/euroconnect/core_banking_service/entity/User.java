@@ -5,6 +5,8 @@ import lombok.*; // Automatic getters/setters/constructors
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 @Entity
 @Table(name = "users")
 @Getter
@@ -34,6 +36,7 @@ public class User {
 
     // one user can have multiple accounts (one-to-many relationship)
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnoreProperties("user")
     private List<Account> accounts;
 
     @PrePersist
