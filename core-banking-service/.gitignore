@@ -47,3 +47,13 @@ Desktop.ini
 # Docker konteyner logları veya dump dosyaları (ileride oluşursa gitmesin)
 *.log
 docker-compose.override.yml
+
+# AI Code Editor Rules
+.cursorrules
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/

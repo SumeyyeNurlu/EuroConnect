@@ -33,6 +33,15 @@ public class User {
     @Column(name = "email", nullable = false, unique = true)
     private String email;
 
+    @NotBlank(message = "Password cannot be blank")
+    @Column(name = "password", nullable = false)
+    private String password;
+
+    @NotBlank(message = "Role cannot be blank")
+    @Column(name = "role", nullable = false)
+    @Builder.Default
+    private String role = "ROLE_USER";
+
     // createdAt is timestamp for when the user was created, and is set automatically when the entity is persisted for the first time
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

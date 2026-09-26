@@ -7,6 +7,7 @@ import com.euroconnect.core_banking_service.repository.UserRepository;
 
 
 import org.springframework.boot.CommandLineRunner; //run code on application startup
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -17,11 +18,14 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final AccountRepository accountRepository;
+    private final PasswordEncoder passwordEncoder;
 
     // Dependency Injection via constructor
-    public DataInitializer(UserRepository userRepository, AccountRepository accountRepository) {
+    public DataInitializer(UserRepository userRepository, AccountRepository accountRepository,
+                           PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.accountRepository = accountRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -34,6 +38,8 @@ public class DataInitializer implements CommandLineRunner {
                     .firstName("Emma")
                     .lastName("Doe")
                     .email("emma.doe@euroconnect.com")
+                    .password(passwordEncoder.encode("EuroConnect123!"))
+                    .role("ROLE_USER")
                     .build();
             userRepository.save(emma);
 
@@ -51,6 +57,8 @@ public class DataInitializer implements CommandLineRunner {
                     .firstName("Ahmet")
                     .lastName("Nurlu")
                     .email("ahmet.nurlu@euroconnect.com")
+                    .password(passwordEncoder.encode("EuroConnect123!"))
+                    .role("ROLE_USER")
                     .build();
             userRepository.save(ahmet);
 

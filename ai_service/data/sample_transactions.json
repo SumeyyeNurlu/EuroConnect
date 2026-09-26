@@ -1,0 +1,30 @@
+[
+  {
+    "transferId": "txn_1001",
+    "senderUserId": 12,
+    "senderIban": "TR120006200000000001234567",
+    "receiverIban": "DE89370400440532013000",
+    "amount": 2500.0,
+    "currency": "TRY",
+    "timestamp": "2026-09-25T12:45:00",
+    "deviceId": "device_abc123",
+    "ipAddress": "185.12.45.9",
+    "location": "Istanbul",
+    "previousTransactionCount": 6
+  },
+  {
+    "transferId": "txn_1002",
+    "senderUserId": 12,
+    "senderIban": "TR120006200000000001234567",
+    "receiverIban": "DE89370400440532013000",
+    "amount": 60000.0,
+    "currency": "TRY",
+    "timestamp": "2026-09-25T14:20:00",
+    "deviceId": "device_new_device_999",
+    "ipAddress": "203.0.113.10",
+    "location": "Ankara",
+    "previousTransactionCount": 28
+  }
+]
+
+
