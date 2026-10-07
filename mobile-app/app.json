@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "EuroConnect Mobile",
+    "slug": "euroconnect-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.euroconnect.mobile"
+    }
+  }
+}
